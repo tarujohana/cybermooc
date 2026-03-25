@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Home - My Notes App{% endblock %}
+
+{% block content %}
+    <h1>Welcome to My Notes!</h1>
+
+{% if user.is_authenticated %}
+
+    <div style="margin-top: 1.5rem;">
+        <form method="get">
+            <input 
+                type="text" 
+                name="q" 
+                placeholder="Search notes..." 
+                value="{{ query }}"
+                style="padding: 0.5rem; width: 250px;"
+            >
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    {% if notes %}
+        <h3 style="margin-top: 1rem;">Search Results:</h3>
+        <ul>
+        {% for note in notes %}
+            <li>
+                <strong>{{ note.title }}</strong> {{note.content}}
+            </li>
+        {% endfor %}
+        </ul>
+    {% elif query %}
+        <p>No results found.</p>
+    {% endif %}
+
+
+        <div style="margin-top: 2rem;">
+            <h2>You're logged in as {{user.username}}!</h2>
+            <p><a href="{% url 'notes' %}" style="color: #3498db;">View your notes</a></p>
+            <p><a href="{% url 'add_note' %}" style="color: #3498db;">Create a new note</a></p>
+        </div>
+
+    {% else %}
+        <p style="margin-top: 1rem; font-size: 1.1rem;">
+            Create an account or login to start taking notes.
+        </p>
+
+        <div style="margin-top: 2rem;">
+            <p>
+                <a href="{% url 'register' %}" style="color: #3498db;">Create Account</a>
+                <div></div>
+                <a href="{% url 'login' %}" style="color: #3498db;">Login</a>
+            </p>
+        </div>
+
+    {% endif %}
+
+{% endblock %}
